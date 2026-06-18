@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <!--
+    PACKAGE_USAGE_STATS is a SPECIAL-ACCESS permission (appop), not a runtime
+    popup. Declaring it here (merged into the app manifest) lets the system
+    "Usage access" screen list the app. tools:ignore silences the protected-
+    permission lint so the build doesn't fail. Access is actually granted by the
+    user in Settings → Usage access (deep-linked from the app).
+  -->
+  <uses-permission
+    android:name="android.permission.PACKAGE_USAGE_STATS"
+    tools:ignore="ProtectedPermissions" />
+
+  <!-- Package visibility (Android 11+) so we can resolve labels for the apps
+       whose per-app screen time we summarise. UsageStats itself is keyed by
+       package name, scoped to the three apps the Digital realm tracks. -->
+  <queries>
+    <package android:name="com.instagram.android" />
+    <package android:name="com.facebook.katana" />
+    <package android:name="com.google.android.youtube" />
+  </queries>
+
+</manifest>

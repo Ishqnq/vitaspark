@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes create-expo-app@latest . --template blank-typescript)",
+      "Bash(npx --yes create-expo-app@latest .tmp_expo --template blank-typescript)"
+    ]
+  }
+}
